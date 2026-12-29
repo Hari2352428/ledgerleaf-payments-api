@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info:
+  title: Ledgerleaf Payments API
+  version: 1.2.0
+paths:
+  /invoices:
+    post:
+      summary: Create an invoice
+      responses:
+        "200":
+          description: The invoice

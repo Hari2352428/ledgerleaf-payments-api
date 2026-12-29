@@ -1,0 +1,2 @@
+database: payments_dev
+log_level: debug

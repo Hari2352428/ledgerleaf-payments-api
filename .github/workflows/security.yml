@@ -1,0 +1,23 @@
+name: security
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.18.4 detect --source /repo
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t payments-api .
+      - run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.57.1 image payments-api
+  staging-dast:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: docker run --rm ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t "$STAGING_URL"
+        env:
+          STAGING_URL: ${{ vars.STAGING_URL }}
